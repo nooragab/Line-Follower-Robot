@@ -90,8 +90,6 @@ Arduino-Line-Follower-Robot/
 ├── hardware/
 │   ├── circuit_diagram.webp
 │   └── wiring.md
-├── media/
-│   └── robot_demo.mp4
 ├── src/
 │   └── line_follower.ino
 ├── .gitignore
