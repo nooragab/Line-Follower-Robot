@@ -96,8 +96,10 @@ Arduino-Line-Follower-Robot/
 └── README.md
 ```
 
-## Author
+## Team Members
 
-**Nour Ragab**
-
-[GitHub Profile](https://github.com/nooragab)
+- [Samia Salama](https://github.com/samia-salama)
+- [Aya Hady](https://github.com/Aya-hady)
+- [Shimaa Eshra](https://github.com/Chy-Maee)
+- [Nour Ragab](https://github.com/nooragab)
+- [Jana Amir](https://github.com/janaamir22)
