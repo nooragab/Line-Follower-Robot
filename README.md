@@ -4,7 +4,7 @@ An autonomous four-wheel robot built using Arduino Uno, designed to follow a bla
 
 ## Demo
 
-<video src="https://github.com/user-attachments/assets/cd38c68e-1796-4a3f-bc51-34a42983354e" width="700" controls></video>
+https://github.com/user-attachments/assets/cd38c68e-1796-4a3f-bc51-34a42983354e
 
 ## Overview
 
