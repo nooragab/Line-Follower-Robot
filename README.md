@@ -2,9 +2,6 @@
 
 An autonomous four-wheel robot built using Arduino Uno, designed to follow a black track using infrared (IR) sensors.
 
-## Demo
-
-//https://github.com/user-attachments/assets/cd38c68e-1796-4a3f-bc51-34a42983354e
 
 ## Overview
 
