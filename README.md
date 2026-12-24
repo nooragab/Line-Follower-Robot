@@ -1,59 +1,58 @@
 # Arduino Line Follower Robot
 
-A four-wheel Arduino robot that follows a black track using two infrared (IR) sensor modules and an L298N motor driver.
+An autonomous four-wheel robot built using Arduino Uno, designed to follow a black track using infrared (IR) sensors.
 
-> This repository documents the implemented academic project. The source code and circuit diagram are included alongside an original project photo.
+## Demo
 
-## Project Demo
+https://github.com/user-attachments/assets/cd38c68e-1796-4a3f-bc51-34a42983354e
 
-The robot was tested on a black track. A demonstration video is not included in this repository yet; add the original video when available.
+## Overview
 
-## Hardware
+The robot detects a predefined path using two IR sensors and adjusts its movement accordingly. An Arduino Uno processes sensor readings and controls the DC motors through an L298N motor driver.
 
-- Arduino Uno
-- L298N dual H-bridge motor driver
-- 2 IR sensor modules
-- 4 DC geared motors with wheels
-- 2 × 18650 Li-ion cells (3.7 V each)
-- 2-cell battery holder
-- Four-wheel chassis
-- Jumper wires
+## Hardware Components
 
-## How It Works
+| Component | Quantity |
+|---|---:|
+| Arduino Uno | 1 |
+| L298N Motor Driver | 1 |
+| IR Sensor Modules | 2 |
+| DC Motors with Wheels | 4 |
+| 18650 Li-ion Batteries (3.7V) | 2 |
+| Four-Wheel Chassis | 1 |
+| Jumper Wires | As required |
 
-The Arduino reads the two sensor signals on `A0` and `A1`. Each reading is compared with a fixed threshold of `512` to determine the corresponding sensor state.
+## Circuit Design
 
-The resulting pair of states selects one of four movement actions:
+The circuit was designed using Cirkit Designer.
 
-| Left sensor | Right sensor | Action |
+![Circuit Diagram](hardware/circuit_diagram.webp)
+
+[View Interactive Circuit](https://app.cirkitdesigner.com/project/468da7bf-0ab0-47c7-8d54-0dfa82f65767)
+
+## Working Principle
+
+1. Two IR sensors continuously read the surface beneath the robot.
+2. Arduino reads the analog sensor values through pins A0 and A1.
+3. Each reading is compared against a predefined threshold (512).
+4. Based on the sensor states, the robot selects the corresponding movement.
+5. The L298N motor driver controls the direction of the four DC motors.
+
+### Movement Logic
+
+| Left Sensor | Right Sensor | Action |
 |---|---|---|
-| Detects line | Detects line | Move forward |
-| Detects line | Does not detect line | Turn left |
-| Does not detect line | Detects line | Turn right |
-| Does not detect line | Does not detect line | Stop |
+| ON | ON | Move Forward |
+| ON | OFF | Turn Left |
+| OFF | ON | Turn Right |
+| OFF | OFF | Stop |
 
-The L298N receives direction signals from the Arduino. The motor enable pins are set to PWM value `255` in `setup()`, so the code requests full motor speed.
+## Pin Configuration
 
-**Sensor polarity note:** The code treats a reading above `512` as “on the line”. The actual readings depend on the sensor module and surface, so this threshold and the ON/OFF interpretation should be checked and calibrated for the hardware before rebuilding the project.
-
-## Circuit
-
-![Circuit diagram](hardware/circuit_diagram.webp)
-
-The circuit was designed with [Cirkit Designer](https://app.cirkitdesigner.com/project/468da7bf-0ab0-47c7-8d54-0dfa82f65767).
-
-See [`hardware/wiring.md`](hardware/wiring.md) for the pin mapping used by the sketch.
-
-## Project Photo
-
-![Original robot top view](media/robot_overview.jpg)
-
-## Pin Mapping
-
-| Arduino pin | Connected component / signal |
+| Arduino Pin | Connection |
 |---|---|
-| A0 | Left IR sensor signal |
-| A1 | Right IR sensor signal |
+| A0 | Left IR Sensor |
+| A1 | Right IR Sensor |
 | D11 | L298N ENA |
 | D10 | L298N IN1 |
 | D9 | L298N IN2 |
@@ -61,24 +60,30 @@ See [`hardware/wiring.md`](hardware/wiring.md) for the pin mapping used by the s
 | D6 | L298N IN3 |
 | D5 | L298N IN4 |
 
-## Run the Project
+## Software
 
-1. Assemble the components according to the circuit diagram.
-2. Open `src/line_follower.ino` in the Arduino IDE.
-3. Select the correct Arduino Uno board and serial port.
-4. Upload the sketch.
-5. Test the sensor readings on both the black line and the light background.
-6. Adjust the threshold and sensor polarity if required by the actual modules.
+- Arduino IDE
+- Arduino C/C++
+- Analog Sensor Reading
+- PWM Motor Control
+- Conditional-Based Movement Logic
 
-## Current Limitations
+## Setup and Usage
 
-- Uses a fixed sensor threshold (`512`); there is no automatic calibration.
-- Uses fixed motor speed (`255`); no variable speed control is implemented.
-- Uses simple conditional control; no PID controller is implemented.
-- The stop action is used when both sensors report that the line is not detected.
-- The original demonstration video is not yet included.
+1. Assemble the hardware according to the circuit diagram.
+2. Open `src/line_follower.ino` in Arduino IDE.
+3. Select Arduino Uno and the appropriate port.
+4. Upload the sketch to the board.
+5. Place the robot on the track and test its movement.
 
-## Repository Structure
+## Limitations
+
+- Fixed sensor threshold without automatic calibration.
+- Fixed motor speed (PWM = 255).
+- No PID-based control.
+- Movement depends on the sensor readings and track conditions.
+
+## Project Structure
 
 ```text
 Arduino-Line-Follower-Robot/
@@ -86,9 +91,15 @@ Arduino-Line-Follower-Robot/
 │   ├── circuit_diagram.webp
 │   └── wiring.md
 ├── media/
-│   └── robot_overview.jpg
+│   └── robot_demo.mp4
 ├── src/
 │   └── line_follower.ino
 ├── .gitignore
 └── README.md
 ```
+
+## Author
+
+**Nour Ragab**
+
+[GitHub Profile](https://github.com/nooragab)
